@@ -1,4 +1,5 @@
 import { DemoTriage } from "@/components/demo-triage";
+import { LeadCapture } from "@/components/lead-capture";
 
 const painPoints = [
   "Solo founders miss chats while coding or sleeping.",
@@ -43,7 +44,10 @@ export default function Home() {
           </div>
         </section>
 
-        <DemoTriage />
+        <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
+          <DemoTriage />
+          <LeadCapture />
+        </div>
 
         <section className="grid gap-4 md:grid-cols-3">
           {wedge.map((item) => (

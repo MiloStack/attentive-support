@@ -186,7 +186,8 @@ function buildDraftReply(
 
   return `Hey ${name},\n\n${categoryLine}\n\nYou’ll get a substantive update within ${eta} hour${
     eta === 1 ? "" : "s"
-  }.\n\nIf anything changes on your side before then, reply here and it will be attached to the same ticket.\n\n— Attentive Support`;}
+  }.\n\nIf anything changes on your side before then, reply here and it will be attached to the same ticket.\n\n— Attentive Support`;
+}
 
 export function triageTicket(input: TicketInput): TriageResult {
   const text = input.message.trim();
