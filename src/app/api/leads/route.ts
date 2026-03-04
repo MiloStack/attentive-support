@@ -1,4 +1,5 @@
 import { mkdir, appendFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { NextResponse } from "next/server";
 
@@ -24,7 +25,7 @@ export async function POST(req: Request) {
     const company = String(body.company ?? "").trim();
     const pain = String(body.pain ?? "").trim();
 
-    const dataDir = path.join(process.cwd(), "data");
+    const dataDir = path.join(os.tmpdir(), "attentive-support");
     const filePath = path.join(dataDir, "leads.ndjson");
 
     await mkdir(dataDir, { recursive: true });
