@@ -5,8 +5,10 @@ import { FormEvent, useState } from "react";
 export function LeadCapture() {
   const pilotPaymentUrl = process.env.NEXT_PUBLIC_PILOT_PAYMENT_URL?.trim();
 
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
+  const [source, setSource] = useState("website");
   const [pain, setPain] = useState("");
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<"idle" | "ok" | "error">("idle");
@@ -20,7 +22,7 @@ export function LeadCapture() {
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, company, pain }),
+        body: JSON.stringify({ name, email, company, source, pain }),
       });
 
       if (!res.ok) {
@@ -51,6 +53,17 @@ export function LeadCapture() {
       </ul>
 
       <form onSubmit={onSubmit} className="mt-5 space-y-3">
+        <label htmlFor="pilot-name" className="block space-y-1 text-sm text-slate-200">
+          <span>Name</span>
+          <input
+            id="pilot-name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Your name"
+            className="w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+          />
+        </label>
+
         <label htmlFor="pilot-email" className="block space-y-1 text-sm text-slate-200">
           <span>Email</span>
           <input
@@ -73,6 +86,22 @@ export function LeadCapture() {
             placeholder="Company (optional)"
             className="w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
           />
+        </label>
+
+        <label htmlFor="pilot-source" className="block space-y-1 text-sm text-slate-200">
+          <span>How did you find us?</span>
+          <select
+            id="pilot-source"
+            value={source}
+            onChange={(e) => setSource(e.target.value)}
+            className="w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+          >
+            <option value="website">Website</option>
+            <option value="email-outreach">Email outreach</option>
+            <option value="x-twitter">X / Twitter</option>
+            <option value="referral">Referral</option>
+            <option value="other">Other</option>
+          </select>
         </label>
 
         <label htmlFor="pilot-pain" className="block space-y-1 text-sm text-slate-200">
@@ -120,7 +149,7 @@ export function LeadCapture() {
 
         {status === "ok" && (
           <p className="text-sm text-emerald-300">
-            Application received. We’ll send onboarding + payment steps within 24 hours.
+            Application received. Lead alert dispatched and onboarding + payment steps follow within 24 hours.
           </p>
         )}
         {status === "error" && (
