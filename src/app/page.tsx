@@ -4,7 +4,7 @@ import { LeadCapture } from "@/components/lead-capture";
 const proofBar = [
   "Built for indie SaaS",
   "Response quality > chatbot scripts",
-  "Pilot cohort open now",
+  "$299/mo paid pilot open now",
   "Works with your existing inbox",
 ];
 
@@ -213,16 +213,39 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="rounded-3xl border border-sky-300/20 bg-sky-500/10 p-7 md:p-10">
+          <p className="text-xs uppercase tracking-[0.16em] text-sky-200">Pilot pricing</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-[1.2fr_0.8fr] md:items-center">
+            <div>
+              <h3 className="font-[family-name:var(--font-outfit)] text-3xl text-white">
+                $299/mo for 3 months, then standard plan.
+              </h3>
+              <p className="mt-3 text-sm text-slate-200">
+                Includes setup, inbox triage rules, escalation mapping, and weekly iteration.
+                Cancel anytime during pilot if no measurable response-time improvement.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-white/15 bg-slate-900/50 p-4 text-sm text-slate-200">
+              <p>• 14-day implementation sprint</p>
+              <p>• Priority bug + billing triage templates</p>
+              <p>• Founder dashboard + action queue</p>
+              <p className="mt-3 font-semibold text-white">Limited to 10 teams</p>
+            </div>
+          </div>
+        </section>
+
         <section id="pilot" className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <p className="text-xs uppercase tracking-[0.16em] text-sky-300">Pilot rollout</p>
             <h2 className="mt-3 max-w-xl font-[family-name:var(--font-outfit)] text-4xl text-white">
-              We’re onboarding 10 paying design partners.
+              10 paid pilot seats at $299/month.
             </h2>
             <p className="mt-4 max-w-xl text-slate-300">
               You get direct integration support, weekly shipping cadence, and priority
-              influence over roadmap. We focus on one KPI: faster high-quality responses
-              without adding headcount.
+              roadmap input. Once payment is complete, fill the onboarding intake so we can
+              ship your kickoff checklist in 1 business day. KPI stays the same: faster
+              high-quality responses without adding headcount.
             </p>
           </div>
 
