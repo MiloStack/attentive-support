@@ -69,12 +69,20 @@ export default function Home() {
               ATTENTIVE SUPPORT
             </p>
           </div>
-          <a
-            href="#pilot"
-            className="rounded-full bg-sky-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
-          >
-            Join pilot
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="/operator"
+              className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Operator console
+            </a>
+            <a
+              href="#pilot"
+              className="rounded-full bg-sky-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+            >
+              Join pilot
+            </a>
+          </div>
         </header>
 
         <section className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">

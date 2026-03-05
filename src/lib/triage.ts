@@ -4,6 +4,12 @@ export type TicketInput = {
   plan?: "free" | "starter" | "pro" | "enterprise";
 };
 
+export type EscalationTeam =
+  | "engineering"
+  | "billing_ops"
+  | "support"
+  | "security";
+
 export type TriageResult = {
   category:
     | "billing"
@@ -18,6 +24,8 @@ export type TriageResult = {
   suggestedActions: string[];
   draftReply: string;
   slaTargetHours: number;
+  escalateTo: EscalationTeam;
+  escalationReason: string;
 };
 
 const CATEGORY_RULES: Array<{
@@ -73,7 +81,7 @@ function detectPriority(
   const lower = message.toLowerCase();
 
   if (
-    /production down|cannot access|can't access|locked out|data loss|security/i.test(
+    /production down|cannot access|can't access|locked out|data loss|security|breach|hacked|leaked/i.test(
       lower
     )
   ) {
@@ -93,6 +101,43 @@ function detectPriority(
   }
 
   return "p3";
+}
+
+function detectEscalation(
+  message: string,
+  category: TriageResult["category"],
+  priority: TriageResult["priority"]
+): { escalateTo: EscalationTeam; escalationReason: string } {
+  const lower = message.toLowerCase();
+
+  if (/security|breach|hacked|phishing|leak|credential/i.test(lower)) {
+    return {
+      escalateTo: "security",
+      escalationReason:
+        "Security-risk language detected (possible breach/account compromise).",
+    };
+  }
+
+  if (category === "billing") {
+    return {
+      escalateTo: "billing_ops",
+      escalationReason:
+        "Billing dispute/payment event requires invoice and ledger verification.",
+    };
+  }
+
+  if (priority === "p0" || category === "bug" || category === "account_access") {
+    return {
+      escalateTo: "engineering",
+      escalationReason:
+        "Technical/access issue with user impact should be reviewed by engineering.",
+    };
+  }
+
+  return {
+    escalateTo: "support",
+    escalationReason: "Standard support path; no specialist escalation needed yet.",
+  };
 }
 
 function slaHours(priority: TriageResult["priority"]): number {
@@ -128,11 +173,13 @@ function buildIntent(
 
 function buildActions(
   category: TriageResult["category"],
-  priority: TriageResult["priority"]
+  priority: TriageResult["priority"],
+  escalationTeam: EscalationTeam
 ): string[] {
   const base = [
     "Acknowledge within SLA and set expectation for next update.",
     "Log this conversation in CRM with category + priority metadata.",
+    `Route to ${escalationTeam} queue and tag ownership in the ticket thread.`,
   ];
 
   if (priority === "p0") {
@@ -202,19 +249,24 @@ export function triageTicket(input: TicketInput): TriageResult {
       draftReply:
         "Hey there,\n\nCould you share a bit more detail on what’s happening so I can help right away?\n\n— Attentive Support",
       slaTargetHours: 24,
+      escalateTo: "support",
+      escalationReason: "Insufficient detail; support should request more information.",
     };
   }
 
   const { category, confidence } = detectCategory(text);
   const priority = detectPriority(text, category, input.plan);
+  const escalation = detectEscalation(text, category, priority);
 
   return {
     category,
     priority,
     confidence,
     intent: buildIntent(category, text),
-    suggestedActions: buildActions(category, priority),
+    suggestedActions: buildActions(category, priority, escalation.escalateTo),
     draftReply: buildDraftReply(input, category, priority),
     slaTargetHours: slaHours(priority),
+    escalateTo: escalation.escalateTo,
+    escalationReason: escalation.escalationReason,
   };
 }

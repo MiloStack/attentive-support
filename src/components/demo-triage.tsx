@@ -10,6 +10,8 @@ type TriageResult = {
   suggestedActions: string[];
   draftReply: string;
   slaTargetHours: number;
+  escalateTo?: string;
+  escalationReason?: string;
 };
 
 const sampleTicket = `Hi team, we just got charged twice on invoice #9421 and our account owner can’t log in anymore. This is blocking onboarding today.`;
@@ -101,9 +103,10 @@ export function DemoTriage() {
 
       {result && (
         <div className="mt-6 space-y-4 rounded-xl border border-white/10 bg-slate-950/70 p-4 text-sm">
-          <div className="grid gap-2 md:grid-cols-4">
+          <div className="grid gap-2 md:grid-cols-5">
             <Stat label="Category" value={result.category} />
             <Stat label="Priority" value={result.priority.toUpperCase()} />
+            <Stat label="Escalate" value={(result.escalateTo ?? "support").toUpperCase()} />
             <Stat label="SLA" value={`${result.slaTargetHours}h`} />
             <Stat label="Confidence" value={`${Math.round(result.confidence * 100)}%`} />
           </div>
@@ -112,6 +115,13 @@ export function DemoTriage() {
             <p className="font-semibold text-slate-100">Intent</p>
             <p className="mt-1 text-slate-300">{result.intent}</p>
           </div>
+
+          {result.escalationReason && (
+            <div>
+              <p className="font-semibold text-slate-100">Escalation reason</p>
+              <p className="mt-1 text-slate-300">{result.escalationReason}</p>
+            </div>
+          )}
 
           <div>
             <p className="font-semibold text-slate-100">Suggested actions</p>
