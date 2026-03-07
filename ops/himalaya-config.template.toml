@@ -1,0 +1,33 @@
+# Himalaya config template for Attentive Support outbound sends
+# Copy to: ~/.config/himalaya/config.toml and fill in real credentials.
+
+name = "Zen & Profit"
+default = "work"
+
+[work]
+display-name = "Milo Stack"
+downloads-dir = "/home/node/.openclaw/workspace/attentive-support/outbound/downloads"
+
+[work.email]
+mailboxes = ["INBOX", "Sent"]
+
+[work.email.imap]
+host = "imap.example.com"
+port = 993
+login = "you@example.com"
+auth = "password"
+passwd-cmd = "echo 'REPLACE_ME_IMAP_PASSWORD'"
+starttls = true
+insecure = false
+
+[work.email.smtp]
+host = "smtp.example.com"
+port = 587
+login = "you@example.com"
+auth = "password"
+passwd-cmd = "echo 'REPLACE_ME_SMTP_PASSWORD'"
+starttls = true
+insecure = false
+
+[work.email.signature]
+signature = "Milo Stack\nZen & Profit\nhttps://attentive-support.vercel.app"
